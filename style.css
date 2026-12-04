@@ -99,3 +99,69 @@ footer .bar { color: var(--muted); font-size: 14px; }
   .hero img { width: 64px; }
   main { padding-top: 32px; }
 }
+
+/* Project list (clients page) */
+.projects { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.proj { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 20px; border-bottom: 1px solid var(--line); }
+.proj:last-child { border-bottom: 0; }
+.proj:nth-child(odd) { background: var(--panel); }
+.proj-year { font-family: "Exo 2", system-ui, sans-serif; font-weight: 600; font-size: 20px; color: var(--accent); line-height: 1.4; }
+.proj h2 { font-size: 18px; margin: 0; }
+.proj-meta { color: var(--muted); font-size: 14px; margin: 2px 0 8px; }
+.proj p { margin: 0; font-size: 15px; }
+@media (max-width: 720px) {
+  .proj { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Clients page: KPIs, filter chips, timeline */
+:root { --c-plan: #22d3ee; --c-launch: #a78bfa; --c-growth: #34d399; --c-ops: #fbbf24; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 40px; }
+.kpis div { background: var(--panel); padding: 20px; }
+.kpis b { display: block; font-family: "Exo 2", system-ui, sans-serif; font-size: 34px; font-weight: 600; line-height: 1.1;
+  background: linear-gradient(90deg, #22d3ee, #a5f3fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpis span { color: var(--muted); font-size: 14px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px; }
+.chip b { color: var(--text); font-weight: 600; }
+.chip:hover { border-color: #334155; color: var(--text); }
+.chip.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.chip.is-on b { color: var(--bg); }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-plan, .pill-plan { --c: var(--c-plan); } .dot-launch, .pill-launch { --c: var(--c-launch); }
+.dot-growth, .pill-growth { --c: var(--c-growth); } .dot-ops, .pill-ops { --c: var(--c-ops); }
+.dot { background: var(--c); }
+
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 39px; top: 8px; bottom: 8px; width: 2px;
+  background: linear-gradient(180deg, var(--accent), rgba(34,211,238,0.05)); }
+.tl-year { display: grid; grid-template-columns: 80px 1fr; gap: 24px; margin-bottom: 24px; }
+.tl-year[hidden] { display: none; }
+.tl-label { position: relative; z-index: 1; align-self: start; justify-self: center; background: var(--bg);
+  border: 2px solid var(--accent); border-radius: 999px; padding: 4px 12px;
+  font-family: "Exo 2", system-ui, sans-serif; font-weight: 600; font-size: 17px; color: var(--accent);
+  box-shadow: 0 0 18px rgba(34,211,238,0.25); }
+.tl-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.pcard { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 20px 20px 22px;
+  overflow: hidden; transition: transform .15s ease, border-color .15s ease; }
+.pcard::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--c); }
+.pcard[data-area="plan"] { --c: var(--c-plan); } .pcard[data-area="launch"] { --c: var(--c-launch); }
+.pcard[data-area="growth"] { --c: var(--c-growth); } .pcard[data-area="ops"] { --c: var(--c-ops); }
+.pcard:hover { transform: translateY(-2px); border-color: #334155; }
+.pcard-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.pill { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent); border-radius: 999px; padding: 3px 10px; }
+.where { font-size: 13px; color: var(--muted); }
+.pcard h2 { font-size: 18px; margin: 0; }
+.pcard .client { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+.pcard p { margin: 0; font-size: 15px; color: #d1d5db; }
+
+@media (max-width: 720px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .timeline::before { left: 7px; }
+  .tl-year { grid-template-columns: 1fr; gap: 12px; padding-left: 24px; }
+  .tl-label { justify-self: start; margin-left: -24px; }
+  .tl-cards { grid-template-columns: 1fr; }
+}
